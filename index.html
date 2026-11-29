@@ -168,6 +168,28 @@ button,[role="button"],input{min-height:44px}
 #toast .ic{color:var(--verde)}
 #toast.show{transform:translate(-50%,0)}
 
+/* ---------- Puntos ---------- */
+.puntos-hero{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.puntos-num{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:#fff;letter-spacing:2px}
+.puntos-num small{font-size:16px;color:var(--amarillo);letter-spacing:3px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,230,0,.1);border:1px solid rgba(255,230,0,.45);color:var(--amarillo);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800}
+.pill.gris{background:#101d29;border-color:#2b3f50;color:var(--muted)}
+.pill .ic{width:15px;height:15px}
+.puntos-reglas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.puntos-reglas div{background:#0b141d;border:1px solid #22384c;border-radius:12px;padding:12px}
+.puntos-reglas b{color:#fff;display:block;font-size:14px}
+.puntos-reglas span{color:var(--faint);font-size:13px;line-height:1.5;display:block;margin-top:3px}
+.canje{background:#0b141d;border:1px dashed rgba(255,230,0,.55);border-radius:14px;padding:14px;margin-top:12px}
+.canje h3{font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:20px;color:var(--amarillo);display:flex;align-items:center;gap:8px}
+.descuento-line{text-align:right;font-size:15px;margin-top:6px;color:var(--muted)}
+.descuento-line b{color:var(--amarillo)}
+.historial{margin-top:12px}
+.historial .h-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1b2833;font-size:13px;color:var(--muted)}
+.historial .h-item b{color:#fff}
+.historial .h-item .mas{color:var(--verde);font-weight:800}
+.historial .h-item .menos{color:var(--amarillo);font-weight:800}
+@media(max-width:760px){.puntos-reglas{grid-template-columns:1fr}.puntos-num{font-size:42px}}
+
 .acciones-finales{display:flex;gap:12px;flex-wrap:wrap}
 .acciones-finales .btn{flex:1;min-width:150px}
 
@@ -226,6 +248,9 @@ button,[role="button"],input{min-height:44px}
     <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.5 2.5 14.2 8.6l6.6.7-4.9 4.5 1.4 6.5-5.8-3.3-5.8 3.3 1.4-6.5L2.2 9.3l6.6-.7z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   </defs>
 </svg>
 
@@ -252,6 +277,7 @@ button,[role="button"],input{min-height:44px}
       <div class="card" style="text-align:center;max-width:480px;margin:14px auto 0">
         <h2 id="saludo" style="color:var(--verde);display:flex;align-items:center;justify-content:center;gap:10px"></h2>
         <p style="margin-top:6px">Iniciaste sesión. Disfruta tu experiencia en Lights Street.</p>
+        <p style="margin-top:12px"><span class="pill"><svg class="ic"><use href="#i-star"/></svg> <span id="puntos-bienvenida">0</span> puntos</span> <span class="pill gris" id="puntos-pend-bienvenida" style="display:none"><svg class="ic"><use href="#i-clock"/></svg> <span id="puntos-pend-num">0</span> en espera</span></p>
         <button class="btn btn-azul" onclick="mostrarTienda()"><svg class="ic"><use href="#i-bag"/></svg> IR A LA TIENDA <svg class="ic"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
@@ -288,6 +314,24 @@ button,[role="button"],input{min-height:44px}
       <button id="btn-carrito-flotante" onclick="abrirCarrito()"><svg class="ic"><use href="#i-cart"/></svg> VER CARRITO (<span id="contador-carrito">0</span>) · $<span id="total-mini">0</span></button>
       <h2 class="titulo-tienda"><svg class="ic"><use href="#i-bag"/></svg> TIENDA LIGHTS STREET</h2>
 
+      <div class="card" id="seccion-puntos" style="border-color:rgba(255,230,0,.5)">
+        <div class="card-head"><span class="chip amarillo"><svg class="ic"><use href="#i-star"/></svg></span><h2 style="color:var(--amarillo)">MIS PUNTOS</h2></div>
+        <div class="puntos-hero">
+          <div class="puntos-num"><span id="puntos-saldo">0</span> <small>PUNTOS</small></div>
+          <span class="pill gris" id="puntos-pend-pill" style="display:none"><svg class="ic"><use href="#i-clock"/></svg> <span id="puntos-pendientes">0</span> en espera de confirmación</span>
+        </div>
+        <p style="margin-top:8px">Ganas <b style="color:#fff">1 punto por cada $10</b> de compra. Al juntar <b style="color:#fff">100 puntos</b> los cambias por <b style="color:var(--amarillo)">$50 de descuento</b> en tu carrito. Los puntos de una compra quedan <b style="color:#fff">en espera</b> y se acreditan a tu saldo cuando la tienda confirma tu pago.</p>
+        <div class="puntos-reglas">
+          <div><b>Cómo ganas</b><span>1 punto por cada $10 del total que pagas. Ej.: una compra de $650 te da 65 puntos.</span></div>
+          <div><b>Cómo canjeas</b><span>En tu carrito, usa bloques de 100 puntos = $50 de descuento, hasta cubrir tu compra.</span></div>
+        </div>
+        <div id="puntos-confirmar-box" style="display:none;margin-top:14px">
+          <p style="color:var(--amarillo);font-size:13px;font-weight:700;margin-bottom:8px">Vista de prueba: simula que la tienda ya confirmó el pago de tu pedido.</p>
+          <button class="btn btn-amarillo" style="margin-top:0" onclick="confirmarPuntosPendientes()"><svg class="ic"><use href="#i-check-circle"/></svg> CONFIRMAR PAGO (PRUEBA) Y ACREDITAR PUNTOS</button>
+        </div>
+        <div class="historial" id="puntos-historial"></div>
+      </div>
+
       <div class="card">
         <div class="card-head"><span class="chip"><svg class="ic"><use href="#i-flame"/></svg></span><h2>NUESTROS PRODUCTOS</h2></div>
         <div class="grid-productos">
@@ -320,7 +364,19 @@ button,[role="button"],input{min-height:44px}
       <div class="card" id="seccion-carrito" style="display:none;border-color:rgba(0,224,122,.5)">
         <div class="card-head"><span class="chip verde"><svg class="ic"><use href="#i-cart"/></svg></span><h2 style="color:var(--verde)">TU CARRITO</h2></div>
         <div id="lista-carrito"></div>
-        <p class="total-line">Total: <b id="total-carrito">$0 MXN</b></p>
+        <div class="canje" id="canje-box">
+          <h3><svg class="ic"><use href="#i-gift"/></svg> CANJEAR PUNTOS</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.55;margin-top:6px" id="canje-texto">Necesitas 100 puntos para canjear $50 de descuento.</p>
+          <div class="qty" style="margin-top:10px" id="canje-controles">
+            <button class="qty-btn" aria-label="Usar menos puntos" onclick="cambiarCanje(-1)">−</button>
+            <b id="canje-bloques" style="min-width:130px;text-align:center">0 × 100 puntos</b>
+            <button class="qty-btn" aria-label="Usar más puntos" onclick="cambiarCanje(1)">+</button>
+          </div>
+          <p style="color:var(--faint);font-size:13px;margin-top:8px" id="canje-ganancia"></p>
+        </div>
+        <p class="descuento-line" id="linea-subtotal">Subtotal: <b style="color:#fff" id="subtotal-carrito">$0 MXN</b></p>
+        <p class="descuento-line" id="linea-descuento" style="display:none">Descuento con puntos: <b id="descuento-carrito">−$0 MXN</b></p>
+        <p class="total-line">Total a pagar: <b id="total-carrito">$0 MXN</b></p>
         <button class="btn btn-verde" onclick="pedirWhatsApp()"><svg class="ic"><use href="#i-chat"/></svg> PEDIR POR WHATSAPP</button>
         <button class="btn btn-amarillo" onclick="abrirPagoBanCoppel()"><svg class="ic"><use href="#i-bank"/></svg> PAGAR CON BANCOPPEL</button>
         <button class="btn btn-blanco" onclick="vaciarCarrito()"><svg class="ic"><use href="#i-trash"/></svg> Vaciar carrito</button>
@@ -481,6 +537,7 @@ function mostrarBienvenida() {
   document.getElementById("bienvenida").style.display = "block";
   document.getElementById("tienda").style.display = "none";
   document.getElementById("saludo").innerHTML = "<span>Hola, " + esc(usuario.nombre) + "</span>" + '<svg class="ic ic-lg"><use href="#i-check-circle"/></svg>';
+  if (typeof sincronizarPuntos === "function") sincronizarPuntos(); else pintarPuntos();
 }
 function mostrarTienda() {
   document.getElementById("bienvenida").style.display = "none";
@@ -549,10 +606,101 @@ async function verificar() {
   }
 }
 
+/* ---------- Sistema de puntos ---------- */
+/* Regla: 1 punto por cada $10 pagados · 100 puntos = $50 de descuento.
+   Los puntos de una compra quedan "en espera" y pasan al saldo cuando
+   la tienda confirma el pago. Saldo e historial se guardan por usuario
+   (localStorage, como el resto de la tienda) y se respaldan en el
+   documento del usuario en Firebase cuando está disponible. */
+var PUNTOS_POR_PESO = 10, PUNTOS_BLOQUE = 100, DESCUENTO_BLOQUE = 50;
+var canjeBloques = 0;
+var ultimoPedidoRegistrado = "";
+function clavePuntos() { return "puntos-lights-" + (usuario && usuario.gmail ? usuario.gmail : "invitado"); }
+function cargarPuntos() {
+  try { var d = JSON.parse(localStorage.getItem(clavePuntos()) || "null"); if (d && typeof d.saldo === "number") return d; } catch (e) {}
+  return { saldo: 0, pendientes: 0, historial: [] };
+}
+function guardarPuntos(d) {
+  localStorage.setItem(clavePuntos(), JSON.stringify(d));
+  if (firebaseDB && usuario && usuario.gmail) {
+    firebaseDB.collection("usuarios").doc(usuario.gmail).set({ puntos: d.saldo, puntosPendientes: d.pendientes }, { merge: true }).catch(function (e) { console.log("Puntos Firebase:", e); });
+  }
+}
+function sincronizarPuntos() {
+  if (!firebaseDB || !usuario || !usuario.gmail) { pintarPuntos(); return; }
+  firebaseDB.collection("usuarios").doc(usuario.gmail).get().then(function (snap) {
+    if (snap.exists) {
+      var r = snap.data();
+      if (typeof r.puntos === "number" || typeof r.puntosPendientes === "number") {
+        var d = cargarPuntos();
+        if (typeof r.puntos === "number") d.saldo = r.puntos;
+        if (typeof r.puntosPendientes === "number") d.pendientes = r.puntosPendientes;
+        localStorage.setItem(clavePuntos(), JSON.stringify(d));
+      }
+    }
+    pintarPuntos();
+  }).catch(function () { pintarPuntos(); });
+}
+function pintarPuntos() {
+  var d = cargarPuntos();
+  var saldoEl = document.getElementById("puntos-saldo"); if (saldoEl) saldoEl.textContent = d.saldo;
+  var bw = document.getElementById("puntos-bienvenida"); if (bw) bw.textContent = d.saldo;
+  var pend = document.getElementById("puntos-pendientes"); if (pend) pend.textContent = d.pendientes;
+  var pill = document.getElementById("puntos-pend-pill"); if (pill) pill.style.display = d.pendientes > 0 ? "inline-flex" : "none";
+  var pillB = document.getElementById("puntos-pend-bienvenida"); if (pillB) pillB.style.display = d.pendientes > 0 ? "inline-flex" : "none";
+  var pn = document.getElementById("puntos-pend-num"); if (pn) pn.textContent = d.pendientes;
+  var box = document.getElementById("puntos-confirmar-box"); if (box) box.style.display = d.pendientes > 0 ? "block" : "none";
+  var h = document.getElementById("puntos-historial");
+  if (h) {
+    if (!d.historial.length) { h.innerHTML = "<p style='color:var(--faint);font-size:13px'>Todavía no tienes movimientos de puntos.</p>"; }
+    else {
+      h.innerHTML = "<p style='color:#fff;font-weight:700;font-size:13px;letter-spacing:1px;margin-bottom:4px'>HISTORIAL</p>" + d.historial.slice(0, 6).map(function (m) {
+        return '<div class="h-item"><span><b>' + esc(m.texto) + '</b><br>' + esc(m.fecha) + '</span><span class="' + (m.delta >= 0 ? "mas" : "menos") + '">' + (m.delta >= 0 ? "+" : "−") + Math.abs(m.delta) + ' pts</span></div>';
+      }).join("");
+    }
+  }
+}
+function descuentoPuntos() { return canjeBloques * DESCUENTO_BLOQUE; }
+function maxBloquesCanje() {
+  var d = cargarPuntos();
+  return Math.min(Math.floor(d.saldo / PUNTOS_BLOQUE), Math.floor(totalCarrito() / DESCUENTO_BLOQUE));
+}
+function cambiarCanje(cambio) {
+  canjeBloques = Math.max(0, Math.min(maxBloquesCanje(), canjeBloques + cambio));
+  actualizarCarrito();
+}
+function confirmarPuntosPendientes() {
+  var d = cargarPuntos();
+  if (d.pendientes <= 0) { aviso("No tienes puntos en espera"); return; }
+  var n = d.pendientes;
+  d.saldo += n; d.pendientes = 0;
+  d.historial.unshift({ texto: "Pago confirmado: puntos acreditados", delta: n, fecha: new Date().toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }) });
+  guardarPuntos(d); canjeBloques = 0; pintarPuntos(); actualizarCarrito();
+  aviso(n + " puntos acreditados a tu saldo");
+}
+function registrarPedidoPuntos(metodo) {
+  if (carrito.length === 0) return { ganados: 0, canjeados: 0, descuento: 0 };
+  var subtotal = totalCarrito();
+  var desc = Math.min(descuentoPuntos(), subtotal);
+  var canjeados = canjeBloques * PUNTOS_BLOQUE;
+  var totalFinal = subtotal - desc;
+  var ganados = Math.floor(totalFinal / PUNTOS_POR_PESO);
+  var huella = carrito.map(function (p) { return p.nombre + "x" + p.qty; }).join("|") + "#" + subtotal + "#" + canjeados + "#" + metodo;
+  if (huella === ultimoPedidoRegistrado) return { ganados: ganados, canjeados: canjeados, descuento: desc };
+  ultimoPedidoRegistrado = huella;
+  var d = cargarPuntos();
+  var fecha = new Date().toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
+  if (canjeados > 0) { d.saldo = Math.max(0, d.saldo - canjeados); d.historial.unshift({ texto: "Canje en carrito (" + metodo + ")", delta: -canjeados, fecha: fecha }); }
+  if (ganados > 0) { d.pendientes += ganados; d.historial.unshift({ texto: "Puntos en espera por tu compra (" + metodo + ")", delta: ganados, fecha: fecha }); }
+  guardarPuntos(d); canjeBloques = 0; pintarPuntos();
+  return { ganados: ganados, canjeados: canjeados, descuento: desc };
+}
+
 /* Carrito */
 var carrito = JSON.parse(localStorage.getItem("carrito-lights") || "[]");
 function guardarCarrito() { localStorage.setItem("carrito-lights", JSON.stringify(carrito)); }
 function agregarCarrito(nombre, precio) {
+  ultimoPedidoRegistrado = "";
   var existe = carrito.find(function (p) { return p.nombre === nombre; });
   if (existe) { existe.qty++; } else { carrito.push({ nombre: nombre, precio: precio, qty: 1 }); }
   guardarCarrito(); actualizarCarrito();
@@ -564,13 +712,30 @@ function cambiarQty(index, cambio) {
   guardarCarrito(); actualizarCarrito();
 }
 function eliminarItem(index) { carrito.splice(index, 1); guardarCarrito(); actualizarCarrito(); }
-function vaciarCarrito() { carrito = []; guardarCarrito(); actualizarCarrito(); }
+function vaciarCarrito() { carrito = []; canjeBloques = 0; ultimoPedidoRegistrado = ""; guardarCarrito(); actualizarCarrito(); }
 function totalCarrito() { return carrito.reduce(function (s, p) { return s + p.precio * p.qty; }, 0); }
 function actualizarCarrito() {
   var totalQty = carrito.reduce(function (s, p) { return s + p.qty; }, 0);
+  if (canjeBloques > maxBloquesCanje()) canjeBloques = maxBloquesCanje();
+  var subtotal = totalCarrito();
+  var desc = Math.min(descuentoPuntos(), subtotal);
+  var totalFinal = subtotal - desc;
   document.getElementById("contador-carrito").innerText = totalQty;
-  document.getElementById("total-mini").innerText = totalCarrito();
-  document.getElementById("total-carrito").innerText = "$" + totalCarrito() + " MXN";
+  document.getElementById("total-mini").innerText = totalFinal;
+  document.getElementById("total-carrito").innerText = "$" + totalFinal + " MXN";
+  var subEl = document.getElementById("subtotal-carrito"); if (subEl) subEl.innerText = "$" + subtotal + " MXN";
+  var lineaDesc = document.getElementById("linea-descuento");
+  if (lineaDesc) { lineaDesc.style.display = desc > 0 ? "block" : "none"; document.getElementById("descuento-carrito").innerText = "−$" + desc + " MXN (" + (canjeBloques * PUNTOS_BLOQUE) + " pts)"; }
+  var d = cargarPuntos();
+  var ct = document.getElementById("canje-texto");
+  if (ct) {
+    if (d.saldo < PUNTOS_BLOQUE) ct.textContent = "Tienes " + d.saldo + " puntos. Necesitas " + PUNTOS_BLOQUE + " para canjear $50 de descuento.";
+    else ct.textContent = "Tienes " + d.saldo + " puntos. Puedes canjear hasta " + maxBloquesCanje() + " bloque(s) de 100 puntos en esta compra.";
+  }
+  var cb = document.getElementById("canje-bloques"); if (cb) cb.textContent = canjeBloques + " × 100 puntos = −$" + desc;
+  var cg = document.getElementById("canje-ganancia");
+  if (cg) cg.textContent = subtotal > 0 ? "Con esta compra ganarás " + Math.floor(totalFinal / PUNTOS_POR_PESO) + " puntos (quedan en espera hasta que se confirme tu pago)." : "";
+  pintarPuntos();
   var lista = document.getElementById("lista-carrito");
   if (carrito.length === 0) {
     lista.innerHTML = "<p style='color:var(--faint);text-align:center;padding:10px 0'>Tu carrito está vacío</p>";
@@ -589,16 +754,20 @@ function abrirCarrito() {
 }
 function pedirWhatsApp() {
   if (carrito.length === 0) { aviso("Tu carrito está vacío"); return; }
+  var r = registrarPedidoPuntos("WhatsApp");
   var lineas = ["Hola Lights Street, quiero pedir:"];
   carrito.forEach(function (p) { lineas.push("- " + p.nombre + " x" + p.qty + " = $" + (p.precio * p.qty)); });
-  lineas.push("Total: $" + totalCarrito() + " MXN");
+  if (r.descuento > 0) lineas.push("Descuento con puntos (" + r.canjeados + " pts): -$" + r.descuento + " MXN");
+  lineas.push("Total a pagar: $" + (totalCarrito() - r.descuento) + " MXN");
+  if (r.ganados > 0) lineas.push("Puntos que ganaré con esta compra: " + r.ganados + " (se acreditan al confirmar mi pago)");
+  actualizarCarrito();
   window.open("https://wa.me/5219516129431?text=" + encodeURIComponent(lineas.join("\n")), "_blank");
 }
 
 /* Pago BanCoppel */
 function abrirPagoBanCoppel() {
   if (carrito.length === 0) { aviso("Primero agrega algo al carrito"); return; }
-  document.getElementById("monto-bancoppel").innerText = "$" + totalCarrito() + " MXN";
+  document.getElementById("monto-bancoppel").innerText = "$" + (totalCarrito() - Math.min(descuentoPuntos(), totalCarrito())) + " MXN";
   document.getElementById("modal-bancoppel").classList.add("open");
 }
 function cerrarPagoBanCoppel() { document.getElementById("modal-bancoppel").classList.remove("open"); }
@@ -620,13 +789,17 @@ function copiarCuenta() {
   if (navigator.clipboard) navigator.clipboard.writeText(CUENTA_BANCOPPEL).then(function () { mostrarCopiado("Número de cuenta copiado"); });
 }
 function copiarDatosCompletos() {
-  var texto = "BanCoppel\nCuenta: " + CUENTA_BANCOPPEL + "\nTitular: " + TITULAR_BANCOPPEL + "\nMonto: $" + totalCarrito() + " MXN\nConcepto: Lights Street";
+  var texto = "BanCoppel\nCuenta: " + CUENTA_BANCOPPEL + "\nTitular: " + TITULAR_BANCOPPEL + "\nMonto: $" + (totalCarrito() - Math.min(descuentoPuntos(), totalCarrito())) + " MXN\nConcepto: Lights Street";
   if (navigator.clipboard) navigator.clipboard.writeText(texto).then(function () { mostrarCopiado("Datos completos copiados"); });
 }
 function mandarComprobante() {
-  var lineas = ["Hola, ya transferí a BanCoppel.", "", "Cuenta: " + CUENTA_BANCOPPEL, "Titular: " + TITULAR_BANCOPPEL, "Monto: $" + totalCarrito() + " MXN", "", "Mi pedido:"];
+  var r = registrarPedidoPuntos("BanCoppel");
+  var lineas = ["Hola, ya transferí a BanCoppel.", "", "Cuenta: " + CUENTA_BANCOPPEL, "Titular: " + TITULAR_BANCOPPEL, "Monto: $" + (totalCarrito() - r.descuento) + " MXN", "", "Mi pedido:"];
   carrito.forEach(function (p) { lineas.push("- " + p.nombre + " x" + p.qty); });
+  if (r.descuento > 0) lineas.push("Descuento con puntos (" + r.canjeados + " pts): -$" + r.descuento + " MXN");
+  if (r.ganados > 0) lineas.push("Puntos que ganaré: " + r.ganados + " (al confirmar mi pago)");
   lineas.push("", "Te mando mi comprobante.");
+  actualizarCarrito();
   window.open("https://wa.me/5219516129431?text=" + encodeURIComponent(lineas.join("\n")), "_blank");
 }
 actualizarCarrito();
